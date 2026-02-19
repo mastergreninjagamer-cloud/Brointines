@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brointines 2025 — Bros for a Better World</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=Fraunces:ital,wght@0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1a2744;
+    --sky: #5b9bd5;
+    --steel: #7fa8c9;
+    --blush: #e8c5b0;
+    --cream: #faf6f0;
+    --gold: #d4a853;
+    --coral: #e07b6a;
+    --white: #ffffff;
+    --text: #2c3349;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: var(--navy);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 60px 24px;
+    text-align: center;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 80%, rgba(91,155,213,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 80% 20%, rgba(212,168,83,0.12) 0%, transparent 50%);
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 8px 20px;
+    border-radius: 100px;
+    margin-bottom: 32px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 14vw, 160px);
+    color: var(--white);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    animation: fadeUp 0.7s ease 0.1s both;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-title span {
+    color: var(--gold);
+    display: block;
+  }
+
+  .hero-tagline {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(18px, 3vw, 26px);
+    color: var(--steel);
+    margin-top: 24px;
+    max-width: 540px;
+    line-height: 1.5;
+    animation: fadeUp 0.7s ease 0.2s both;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-date {
+    margin-top: 40px;
+    display: flex;
+    gap: 40px;
+    animation: fadeUp 0.7s ease 0.3s both;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-date-item {
+    text-align: center;
+  }
+
+  .hero-date-item .num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .hero-date-item .label {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--steel);
+    margin-top: 4px;
+  }
+
+  .hero-divider {
+    width: 1px;
+    background: rgba(255,255,255,0.15);
+    align-self: stretch;
+  }
+
+  .cta-btn {
+    margin-top: 48px;
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.05em;
+    padding: 18px 48px;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    animation: fadeUp 0.7s ease 0.4s both;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(212,168,83,0.4);
+  }
+
+  /* floating hearts / symbols */
+  .floaters {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .floater {
+    position: absolute;
+    opacity: 0;
+    animation: float linear infinite;
+    font-size: 28px;
+    filter: blur(0.5px);
+  }
+
+  @keyframes float {
+    0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.25; }
+    90% { opacity: 0.15; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* ===== WHAT IS ===== */
+  .section {
+    padding: 100px 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sky);
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(36px, 5vw, 56px);
+    line-height: 1.1;
+    color: var(--navy);
+    max-width: 600px;
+    margin-bottom: 32px;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--coral);
+  }
+
+  .section-body {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #4a5568;
+    max-width: 640px;
+  }
+
+  /* What is Brointines */
+  .what-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  @media(max-width:700px) { .what-grid { grid-template-columns: 1fr; } }
+
+  .what-visual {
+    background: var(--navy);
+    border-radius: 24px;
+    padding: 48px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .what-visual::after {
+    content: '🤝';
+    position: absolute;
+    font-size: 120px;
+    bottom: -20px;
+    right: -10px;
+    opacity: 0.15;
+  }
+
+  .stat-row {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .stat {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding-bottom: 24px;
+  }
+
+  .stat:last-child { border: none; padding: 0; }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 56px;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .stat-desc {
+    font-size: 0.9rem;
+    color: var(--steel);
+    line-height: 1.4;
+    max-width: 180px;
+  }
+
+  /* ===== WHERE PROCEEDS ===== */
+  .proceeds-section {
+    background: var(--navy);
+    padding: 100px 24px;
+  }
+
+  .proceeds-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .proceeds-header {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+
+  .proceeds-header .section-label { color: var(--gold); }
+  .proceeds-header .section-title { color: var(--white); margin: 0 auto 20px; text-align: center; }
+  .proceeds-header .section-body { color: var(--steel); margin: 0 auto; text-align: center; }
+
+  .proceeds-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+  }
+
+  .proceeds-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 40px 32px;
+    position: relative;
+    transition: transform 0.25s, border-color 0.25s;
+  }
+
+  .proceeds-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--gold);
+  }
+
+  .proceeds-pct {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 64px;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .proceeds-card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.3rem;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+
+  .proceeds-card p {
+    font-size: 0.9rem;
+    color: var(--steel);
+    line-height: 1.6;
+  }
+
+  .proceeds-icon {
+    font-size: 36px;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  /* ===== TICKET TIERS ===== */
+  .tiers-section {
+    padding: 100px 24px;
+    background: linear-gradient(135deg, #eef4fb 0%, var(--cream) 100%);
+  }
+
+  .tiers-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .tiers-header {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+
+  .tiers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    align-items: start;
+  }
+
+  .tier-card {
+    background: var(--white);
+    border-radius: 24px;
+    padding: 40px 32px;
+    border: 2px solid transparent;
+    position: relative;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+
+  .tier-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 60px rgba(26,39,68,0.12);
+  }
+
+  .tier-card.featured {
+    background: var(--navy);
+    border-color: var(--gold);
+    transform: scale(1.03);
+  }
+
+  .tier-card.featured:hover {
+    transform: scale(1.03) translateY(-6px);
+  }
+
+  .tier-badge {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+  }
+
+  .tier-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    color: var(--navy);
+    letter-spacing: 0.03em;
+  }
+
+  .tier-card.featured .tier-name { color: var(--white); }
+
+  .tier-price {
+    font-family: 'Fraunces', serif;
+    font-size: 52px;
+    color: var(--sky);
+    line-height: 1.1;
+    margin: 12px 0 8px;
+  }
+
+  .tier-card.featured .tier-price { color: var(--gold); }
+
+  .tier-desc {
+    font-size: 0.88rem;
+    color: #6b7a99;
+    margin-bottom: 28px;
+    line-height: 1.5;
+  }
+
+  .tier-card.featured .tier-desc { color: var(--steel); }
+
+  .tier-perks {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 36px;
+  }
+
+  .tier-perks li {
+    font-size: 0.9rem;
+    color: #4a5568;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .tier-card.featured .tier-perks li { color: var(--steel); }
+
+  .tier-perks li::before {
+    content: '✓';
+    color: var(--sky);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .tier-card.featured .tier-perks li::before { color: var(--gold); }
+
+  .tier-btn {
+    display: block;
+    text-align: center;
+    background: var(--sky);
+    color: var(--white);
+    padding: 14px;
+    border-radius: 100px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .tier-btn:hover { background: var(--navy); transform: translateY(-2px); }
+
+  .tier-card.featured .tier-btn {
+    background: var(--gold);
+    color: var(--navy);
+  }
+
+  .tier-card.featured .tier-btn:hover { background: #e8c45a; }
+
+  /* ===== SCHEDULE ===== */
+  .schedule-section {
+    padding: 100px 24px;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .schedule-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 48px;
+    position: relative;
+  }
+
+  .schedule-list::before {
+    content: '';
+    position: absolute;
+    left: 72px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--sky), var(--gold));
+  }
+
+  .schedule-item {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    gap: 32px;
+    padding: 24px 0;
+    align-items: start;
+  }
+
+  .schedule-time {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: var(--sky);
+    text-align: right;
+    padding-right: 0;
+    padding-top: 2px;
+    line-height: 1;
+  }
+
+  .schedule-content {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 20px 24px;
+    box-shadow: 0 4px 16px rgba(26,39,68,0.06);
+    position: relative;
+    margin-left: 24px;
+  }
+
+  .schedule-content::before {
+    content: '';
+    position: absolute;
+    left: -29px;
+    top: 16px;
+    width: 12px;
+    height: 12px;
+    background: var(--gold);
+    border-radius: 50%;
+    border: 2px solid var(--cream);
+  }
+
+  .schedule-content h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+
+  .schedule-content p {
+    font-size: 0.85rem;
+    color: #6b7a99;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--navy);
+    color: var(--steel);
+    text-align: center;
+    padding: 48px 24px;
+    font-size: 0.85rem;
+    line-height: 1.8;
+  }
+
+  footer strong { color: var(--gold); }
+  footer a { color: var(--sky); text-decoration: none; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Ribbon banner */
+  .ribbon-bar {
+    background: var(--gold);
+    padding: 10px 0;
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--navy);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .ribbon-inner {
+    display: inline-block;
+    animation: marquee 18s linear infinite;
+  }
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .progress-section {
+    padding: 60px 24px;
+    background: var(--white);
+  }
+
+  .progress-inner {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: #6b7a99;
+    margin-bottom: 12px;
+  }
+
+  .progress-raised {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+
+  .progress-goal { color: var(--sky); font-size: 0.9rem; margin-bottom: 28px; }
+
+  .bar-track {
+    height: 16px;
+    background: #e8edf5;
+    border-radius: 100px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, var(--sky), var(--gold));
+    border-radius: 100px;
+    transition: width 1.4s cubic-bezier(0.22,1,0.36,1);
+  }
+
+  .donor-row {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+  }
+
+  .donor-pill {
+    background: var(--cream);
+    border-radius: 100px;
+    padding: 8px 18px;
+    font-size: 0.8rem;
+    color: #4a5568;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .donor-pill span { font-weight: 600; color: var(--navy); }
+</style>
+</head>
+<body>
+
+<!-- Ribbon -->
+<div class="ribbon-bar">
+  <span class="ribbon-inner">
+    🤝 February 14 · The Grand Hall · Brointines 2025 &nbsp;&nbsp;&nbsp; ♥ Bros for a Better World &nbsp;&nbsp;&nbsp; 🤝 February 14 · The Grand Hall · Brointines 2025 &nbsp;&nbsp;&nbsp; ♥ Bros for a Better World &nbsp;&nbsp;&nbsp; 🤝 February 14 · The Grand Hall · Brointines 2025 &nbsp;&nbsp;&nbsp; ♥ Bros for a Better World &nbsp;&nbsp;&nbsp; 🤝 February 14 · The Grand Hall · Brointines 2025 &nbsp;&nbsp;&nbsp; ♥ Bros for a Better World &nbsp;&nbsp;&nbsp; 🤝 February 14 · The Grand Hall · Brointines 2025 &nbsp;&nbsp;&nbsp; ♥ Bros for a Better World &nbsp;&nbsp;&nbsp; 🤝 February 14 · The Grand Hall · Brointines 2025 &nbsp;&nbsp;&nbsp; ♥ Bros for a Better World &nbsp;&nbsp;&nbsp;
+  </span>
+</div>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="floaters" id="floaters"></div>
+  <div class="hero-badge">A Fundraiser Brunch · Feb 14, 2025</div>
+  <h1 class="hero-title">
+    Bro<span>intines</span>
+  </h1>
+  <p class="hero-tagline">Because the most powerful thing a man can do is show up for someone who needs him.</p>
+  <div class="hero-date">
+    <div class="hero-date-item">
+      <div class="num">10</div>
+      <div class="label">AM Start</div>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-date-item">
+      <div class="num">2</div>
+      <div class="label">PM End</div>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-date-item">
+      <div class="num">$0</div>
+      <div class="label">goes to admin</div>
+    </div>
+  </div>
+  <a href="#tickets" class="cta-btn">Get Your Seat</a>
+</section>
+
+<!-- Progress Bar -->
+<section class="progress-section reveal">
+  <div class="progress-inner">
+    <div class="section-label" style="color:var(--sky);">Fundraising Goal</div>
+    <div class="progress-raised">$18,450</div>
+    <div class="progress-goal">raised toward our $30,000 goal — 147 brothers in</div>
+    <div class="progress-label"><span>$0</span><span>$30,000</span></div>
+    <div class="bar-track"><div class="bar-fill" id="progressBar"></div></div>
+    <div class="donor-row">
+      <div class="donor-pill">🏆 <span>Mike T.</span> donated $500</div>
+      <div class="donor-pill">❤️ <span>Jordan L.</span> donated $250</div>
+      <div class="donor-pill">🙌 <span>Raj P.</span> donated $150</div>
+    </div>
+  </div>
+</section>
+
+<!-- What Is Brointines -->
+<section class="section reveal">
+  <div class="what-grid">
+    <div>
+      <div class="section-label">What's This About</div>
+      <h2 class="section-title">Bros who <em>show up.</em> For real.</h2>
+      <p class="section-body">Brointines is a Valentine's Day fundraiser brunch where guys gather to eat good food, have real conversations, and raise serious money for local women's shelters. No gimmicks. No cringe. Just community, connection, and doing something that actually matters.<br><br>Think of it as Galentine's Day — but for the guys who want to be part of the solution.</p>
+    </div>
+    <div class="what-visual">
+      <div class="stat-row">
+        <div class="stat">
+          <div class="stat-num">1 in 4</div>
+          <div class="stat-desc">women experience domestic violence in their lifetime</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">36</div>
+          <div class="stat-desc">families our local shelter houses each month</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">$40</div>
+          <div class="stat-desc">funds one night of safe shelter for a family</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Where Proceeds Go -->
+<section class="proceeds-section">
+  <div class="proceeds-inner">
+    <div class="proceeds-header reveal">
+      <div class="section-label">Where Your Money Goes</div>
+      <h2 class="section-title" style="color:var(--white);">Every dollar has a destination.</h2>
+      <p class="section-body" style="color:var(--steel);">100% of ticket sales and donations go directly to supporting Haven House, our partner women's shelter. Here's exactly how funds are allocated:</p>
+    </div>
+    <div class="proceeds-grid reveal">
+      <div class="proceeds-card">
+        <span class="proceeds-icon">🏠</span>
+        <div class="proceeds-pct">50%</div>
+        <h3>Emergency Housing</h3>
+        <p>Covering nightly shelter costs, utilities, and maintenance so families have a safe place to sleep immediately.</p>
+      </div>
+      <div class="proceeds-card">
+        <span class="proceeds-icon">💼</span>
+        <div class="proceeds-pct">25%</div>
+        <h3>Job Training & Childcare</h3>
+        <p>Funding résumé workshops, interview coaching, and on-site childcare so survivors can rebuild financial independence.</p>
+      </div>
+      <div class="proceeds-card">
+        <span class="proceeds-icon">🧠</span>
+        <div class="proceeds-pct">15%</div>
+        <h3>Counseling Services</h3>
+        <p>Providing individual and group therapy sessions, trauma-informed mental health care for adults and children.</p>
+      </div>
+      <div class="proceeds-card">
+        <span class="proceeds-icon">📦</span>
+        <div class="proceeds-pct">10%</div>
+        <h3>Essentials & Supplies</h3>
+        <p>Stocking hygiene kits, clothing, school supplies for kids, and household items for families transitioning to housing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Tickets -->
+<section class="tiers-section" id="tickets">
+  <div class="tiers-inner">
+    <div class="tiers-header reveal">
+      <div class="section-label">Get Involved</div>
+      <h2 class="section-title" style="margin:0 auto 16px; text-align:center;">Pick your tier,<br><em>pick your impact.</em></h2>
+    </div>
+    <div class="tiers-grid reveal">
+      <div class="tier-card">
+        <div class="tier-badge">Good Bro</div>
+        <div class="tier-name">The Wingman</div>
+        <div class="tier-price">$40</div>
+        <div class="tier-desc">Come hungry. Leave proud. This covers your brunch and a night of safe shelter for one family.</div>
+        <ul class="tier-perks">
+          <li>Full brunch admission</li>
+          <li>Event swag bag</li>
+          <li>Tax-deductible receipt</li>
+          <li>Good vibes, guaranteed</li>
+        </ul>
+        <a href="#" class="tier-btn">Grab a Seat</a>
+      </div>
+      <div class="tier-card featured">
+        <div class="tier-badge">⭐ Most Popular</div>
+        <div class="tier-name">The Solid Dude</div>
+        <div class="tier-price">$100</div>
+        <div class="tier-desc">For the guy who brings three friends and insists on picking up the tab. You legend.</div>
+        <ul class="tier-perks">
+          <li>Full brunch + priority seating</li>
+          <li>Premium swag + Haven House tote</li>
+          <li>Name on donor wall</li>
+          <li>Meet the shelter director</li>
+          <li>Pays a week of childcare</li>
+        </ul>
+        <a href="#" class="tier-btn">I'm That Guy</a>
+      </div>
+      <div class="tier-card">
+        <div class="tier-badge">Big Bro Energy</div>
+        <div class="tier-name">The Legend</div>
+        <div class="tier-price">$250+</div>
+        <div class="tier-desc">Table captain status. Bring your crew, make a real dent, get the recognition you deserve.</div>
+        <ul class="tier-perks">
+          <li>Reserved table for 4</li>
+          <li>Exclusive sponsor mention</li>
+          <li>Feature in post-event recap</li>
+          <li>Personalized impact report</li>
+          <li>Early-bird access next year</li>
+        </ul>
+        <a href="#" class="tier-btn">Go Big</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Schedule -->
+<section class="schedule-section reveal">
+  <div class="section-label">The Day Of</div>
+  <h2 class="section-title">What to expect at <em>Brointines</em></h2>
+  <div class="schedule-list">
+    <div class="schedule-item">
+      <div class="schedule-time">10AM</div>
+      <div class="schedule-content">
+        <h4>Doors Open & Check-In</h4>
+        <p>Grab your badge, meet your tablemates, grab a coffee. No awkward standing around — we've got games going.</p>
+      </div>
+    </div>
+    <div class="schedule-item">
+      <div class="schedule-time">10:30</div>
+      <div class="schedule-content">
+        <h4>Brunch Is Served</h4>
+        <p>Full spread — eggs, waffles, mimosas, the works. Eat well, because you've already done something good today.</p>
+      </div>
+    </div>
+    <div class="schedule-item">
+      <div class="schedule-time">11:15</div>
+      <div class="schedule-content">
+        <h4>Hear From Haven House</h4>
+        <p>The shelter director shares a (powerful, not depressing) 10-minute talk on what your money actually does.</p>
+      </div>
+    </div>
+    <div class="schedule-item">
+      <div class="schedule-time">11:30</div>
+      <div class="schedule-content">
+        <h4>Live Auction & Raffles</h4>
+        <p>Sports memorabilia, restaurant gift cards, weekend getaway packages. Bid big, feel bigger.</p>
+      </div>
+    </div>
+    <div class="schedule-item">
+      <div class="schedule-time">12:30</div>
+      <div class="schedule-content">
+        <h4>Open Mic & Community</h4>
+        <p>Share a story, toast to your bro, or just cheer someone else on. Optional but always the best part.</p>
+      </div>
+    </div>
+    <div class="schedule-item">
+      <div class="schedule-time">2PM</div>
+      <div class="schedule-content">
+        <h4>Send-Off & Impact Summary</h4>
+        <p>We tally the total raised live on stage. Cue the whooping. Hug your bros. Come back next year.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <strong>Brointines 2025</strong><br>
+  All proceeds benefit <strong>Haven House Women's Shelter</strong>, a registered 501(c)(3) nonprofit.<br>
+  Donations are tax-deductible to the fullest extent of the law.<br><br>
+  Questions? <a href="mailto:hello@brointines.org">hello@brointines.org</a> &nbsp;·&nbsp; <a href="#">Instagram</a> &nbsp;·&nbsp; <a href="#">Facebook</a><br><br>
+  <span style="font-size:0.75rem;opacity:0.5;">The Grand Hall · 224 North Street · February 14, 2025 · 10AM–2PM</span>
+</footer>
+
+<script>
+  // Floaters
+  const floaters = document.getElementById('floaters');
+  const icons = ['♥', '🤝', '💪', '⭐', '🫶', '🏠'];
+  for (let i = 0; i < 18; i++) {
+    const el = document.createElement('div');
+    el.className = 'floater';
+    el.textContent = icons[Math.floor(Math.random() * icons.length)];
+    el.style.left = Math.random() * 100 + '%';
+    el.style.animationDuration = (12 + Math.random() * 14) + 's';
+    el.style.animationDelay = (Math.random() * 10) + 's';
+    el.style.fontSize = (18 + Math.random() * 20) + 'px';
+    floaters.appendChild(el);
+  }
+
+  // Reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        // trigger progress bar
+        if (e.target.classList.contains('progress-section') || e.target.closest?.('.progress-section')) {
+          document.getElementById('progressBar').style.width = '61.5%';
+        }
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Also trigger progress bar if already visible
+  const progressSection = document.querySelector('.progress-section');
+  if (progressSection) {
+    observer.observe(progressSection);
+    // Check if already in view on load
+    setTimeout(() => {
+      const rect = progressSection.getBoundingClientRect();
+      if (rect.top < window.innerHeight) {
+        document.getElementById('progressBar').style.width = '61.5%';
+        progressSection.classList.add('visible');
+      }
+    }, 400);
+  }
+</script>
+</body>
+</html>
